@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #ffffff;
+  --color-mist: #e4eef3;
+  --color-ice: #e7f4fb;
+  --color-ice-deep: #d5edf8;
+  --color-line: #d3e6f1;
+  --color-ink: #123044;
+  --color-ink-soft: #3d6478;
+  --color-muted: #8aa0ad;
+  --color-ocean: #1d8fe1;
+  --color-ocean-deep: #1276c2;
+  --color-ocean-soft: #e5f3fc;
+  --color-on-ocean: #ffffff;
+  --color-ok: #1f9d55;
+  --color-ok-soft: #daf6e6;
+  --color-busy: #e24b4b;
+  --color-busy-soft: #fde8e8;
+  --color-alert: #f6c36b;
+  --color-alert-banner: #f8d48a;
+  --color-alert-deep: #9a5b10;
+  --color-online: #7c5cbf;
+  --color-online-soft: #f0e9fb;
+  --color-locked: #8b97a1;
+  --radius-card: 1.5rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@keyframes shiftmate-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-rise {
+  animation: shiftmate-rise 240ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert-rise {
+    animation: none;
+  }
+}
