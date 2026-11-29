@@ -1,99 +1,99 @@
-# BLUEPRINT PROTOTIPE SHIFTMATE (STACK 2026 - SEMIFINAL)
+# SHIFTMATE PROTOTYPE BLUEPRINT (2026 SEMIFINAL)
 
-**Nama Proyek:** ShiftMate: Smart Academic Rescheduling and Classroom Coordination Hub
-**Tim:** Ikke Nurjanah (Tristan, Dede, Syifa)
-**Cakupan MVP (Sesuai Abstrak):** 1 Fakultas (2 Jurusan), 10 Ruang Kelas, 4 Peran Pengguna
-
----
-
-## 1. KONFIRMASI TECH STACK (SESUAI ABSTRAK)
-
-- **Frontend & Backend API:** **Next.js (App Router) + JavaScript/TypeScript + Tailwind CSS** (Responsif PWA untuk HP & Laptop).
-- **Database & Real-Time Sync:** **PostgreSQL (via Supabase)** — menggunakan fitur _Supabase Realtime_ agar papan jadwal & status ruang otomatis berubah tanpa _refresh_.
-- **Notifikasi Prioritas:** **Firebase Cloud Messaging (FCM)** (atau simulasi _Real-Time Priority Banner/Toast + Web Audio Alarm_ di dalam web jika ingin demo cepat & anti gagal saat direkam).
-- **Impor Jadwal:** Library `papaparse` / `xlsx` (untuk upload CSV jadwal awal semester).
-- **Hosting:** **Vercel** (Gratis, HTTPS otomatis, siap untuk link demo).
+**Project Name:** ShiftMate: Smart Academic Rescheduling and Classroom Coordination Hub  
+**Team:** Ikke Nurjanah (Tristan, Dede, Syifa)  
+**MVP Scope (as described in the abstract):** 1 faculty (2 departments), 10 classrooms, 4 user roles
 
 ---
 
-## 2. DAFTAR FITUR LENGKAP PER 4 PERAN (ROLE-BASED ACCESS)
+## 1. CONFIRMED TECH STACK (AS DESCRIBED IN THE ABSTRACT)
 
-### A. Staf Prodi / Admin Jurusan (Operator Master Data & Pemantau)
-
-1. **Impor Jadwal Semester (CSV/Manual):** Mengunggah jadwal baku fakultas (mata kuliah, kelas, dosen, hari, jam, ruang).
-2. **Dashboard Log Perubahan Harian (Real-Time):** Melihat riwayat kelas mana saja yang hari ini digeser, batal, atau pindah daring untuk catatan administrasi/BAP.
-3. **Kunci Ruangan Darurat:** Menutup status ruang tertentu (misal: _Dipakai Rapat Fakultas_) agar tidak muncul sebagai ruang kosong.
-
-### B. Dosen Pengampu (Inisiator Status Kelas)
-
-1. **Lihat Jadwal Mengajar Hari Ini:** Daftar kelas yang diampu pada hari berjalan.
-2. **Update Status Kelas (1-Klik):** Mengubah status menjadi:
-   - `ON_TIME` (Hadir Tepat Waktu)
-   - `DELAYED` (Telat 15 / 30 Menit + catatan)
-   - `ONLINE` (Pindah Daring + input link Zoom/GMeet)
-   - `CANCELLED` (Dibatalkan)
-   - `RESCHEDULED` (Geser Jam / Pindah Ruang)
-3. **Pencari Ruang Pengganti Bebas Bentrok:** Saat memilih `RESCHEDULED`, sistem otomatis menyaring dan menampilkan **hanya ruangan yang kosong** pada jam pengganti yang dipilih.
-
-### C. Ketua Kelas / Komting (Koordinator Cadangan)
-
-1. **Semua fitur Mahasiswa Reguler**, ditambah:
-2. **Delegasi Update Status (Atas Izin Dosen):** Bisa memperbarui status kelas atau memesan ruang pengganti jika dosen berhalangan mengakses aplikasi.
-3. **Input Jadwal Kelas Mandiri (Fallback):** Menambah jadwal kelas secara manual jika Staf Prodi belum mengunggah data semester.
-
-### D. Mahasiswa Reguler (End-User)
-
-1. **Notifikasi Prioritas / Alarm Kelas:** Menerima peringatan instan khusus untuk `Class ID` yang diikuti saja (tidak mengganggu kelas lain).
-2. **Papan Jadwal Hari Ini:** Melihat status terbaru seluruh mata kuliah hari ini (warna status jelas + tombol _Join Online_ jika daring).
-3. **Cek Ruang Kelas Live (10 Ruang):** Melihat status _real-time_ seluruh ruangan di fakultas (_Kosong_ vs _Dipakai oleh Kelas/Dosen X hingga jam Y_).
+- **Frontend and Backend API:** **Next.js (App Router) + JavaScript/TypeScript + Tailwind CSS**, responsive as a PWA for phones and laptops.
+- **Database and real-time synchronization:** **PostgreSQL via Supabase**, using _Supabase Realtime_ so schedule and room-status boards update without a page refresh.
+- **Priority notifications:** **Firebase Cloud Messaging (FCM)**, or an in-app simulation using a real-time priority banner/toast and Web Audio alarm for a reliable quick demo.
+- **Schedule import:** `papaparse` / `xlsx` library for uploading the semester's initial schedule as a CSV file.
+- **Hosting:** **Vercel**, with automatic HTTPS and a shareable demo URL.
 
 ---
 
-## 3. ALUR KERJA SISTEM (FLOWCHART CORE USER FLOW)
+## 2. FEATURE LIST FOR THE FOUR ROLE-BASED USER TYPES
+
+### A. Department Staff / Department Administrator
+
+1. **Semester schedule import (CSV/manual):** Upload the faculty's standard schedule, including courses, classes, lecturers, days, times, and rooms.
+2. **Daily change-log dashboard (real time):** Review which classes were rescheduled, cancelled, or moved online that day for administrative records and meeting minutes.
+3. **Emergency room lock:** Mark a room as unavailable (for example, due to a faculty meeting) so it is not shown as an available room.
+
+### B. Lecturer (Class Status Initiator)
+
+1. **View today's teaching schedule:** See the classes assigned to the lecturer for the current day.
+2. **One-click class status update:** Change a class status to:
+   - `ON_TIME` — class is proceeding on time
+   - `DELAYED` — class is delayed by 15/30 minutes, with a note
+   - `ONLINE` — class has moved online; enter a Zoom/Google Meet link
+   - `CANCELLED` — class is cancelled
+   - `RESCHEDULED` — class time or room has changed
+3. **Conflict-free replacement-room finder:** When `RESCHEDULED` is selected, automatically filter and show **only rooms that are free** during the selected replacement time.
+
+### C. Class Representative / Komting (Backup Coordinator)
+
+1. Has all regular student features, plus:
+2. **Delegated status updates (with lecturer approval):** Update a class status or book a replacement room when the lecturer cannot access the app.
+3. **Fallback class schedule entry:** Manually add a class schedule if department staff have not uploaded the semester schedule.
+
+### D. Regular Student (End User)
+
+1. **Priority class notification/alarm:** Receive an instant alert only for classes the student is enrolled in, without disrupting students in other classes.
+2. **Today's schedule board:** View the latest status of all classes for the day, with clear status colors and a _Join Online_ button when a class is online.
+3. **Live classroom availability (10 rooms):** View the real-time status of all faculty rooms, including whether each is free or occupied by a class/lecturer and until what time.
+
+---
+
+## 3. SYSTEM WORKFLOW (CORE USER FLOW)
 
 ```text
-[AWAL SEMESTER]
-Staf Prodi Upload CSV Jadwal (atau Komting Input Manual)
+[START OF SEMESTER]
+Department staff upload the schedule CSV (or the komting enters classes manually)
         │
         ▼
-Database PostgreSQL memetakan Jadwal Baku & 10 Ruang Kelas
+PostgreSQL stores the standard schedule and 10 classrooms
         │
         ▼
-[HARI KULIAH BERJALAN - REAL-TIME]
-Status Default: "SCHEDULED" (Ruang sesuai jadwal otomatis terkunci "TERPAKAI")
+[CLASS DAY — REAL TIME]
+Default status: "SCHEDULED" (the room assigned in the schedule is automatically marked "OCCUPIED")
         │
-        ├──► (Jika Dosen Hadir Normal) ──► Klik "Hadir" ──► Status: "ONGOING"
+        ├──► (Lecturer is on time) ──► Click "On Time" ──► Status: "ONGOING"
         │
-        └──► (Jika Terjadi Perubahan Mendadak oleh Dosen / Komting)
+        └──► (Lecturer / komting makes a last-minute change)
                     │
-                    ├──► Pilih "Batal / Pindah Daring"
-                    │       ├──► Ruang lama otomatis dilepas jadi "KOSONG"
-                    │       └──► Notifikasi Prioritas dikirim ke Mahasiswa (Class ID terkait)
+                    ├──► Select "Cancel / Move Online"
+                    │       ├──► Release the original room so it becomes "AVAILABLE"
+                    │       └──► Send a priority notification to students in the affected class
                     │
-                    └──► Pilih "Geser Jam / Pindah Ruang" (Misal: 08.00 -> 15.00)
+                    └──► Select "Change Time / Room" (for example, 08:00 -> 15:00)
                             │
                             ▼
-                  [LOGIKA DETEKSI BENTROK]
-                  Query PostgreSQL cek 10 ruang pada jam 15.00
-                  Filter: Tampilkan HANYA ruang yang tidak dipakai kelas lain
+                  [CONFLICT DETECTION]
+                  Query PostgreSQL for the 10 rooms at 15:00
+                  Filter: show ONLY rooms not in use by another class
                             │
                             ▼
-                  Dosen/Komting pilih 1 Ruang Kosong (Misal: R-204)
+                  Lecturer/komting selects one available room (for example, R-204)
                             │
-                            ├──► Ruang lama (08.00) dilepas jadi "KOSONG"
-                            ├──► Ruang baru R-204 (15.00) dikunci jadi "TERPAKAI"
-                            ├──► Notifikasi Prioritas masuk ke HP Mahasiswa (< 1 menit)
-                            └──► Log Perubahan otomatis tercatat di Dashboard Staf Prodi
+                            ├──► Release the original room (08:00) so it becomes "AVAILABLE"
+                            ├──► Mark the new room R-204 (15:00) as "OCCUPIED"
+                            ├──► Send a priority notification to students' phones (< 1 minute)
+                            └──► Automatically record the change in the department staff dashboard
 ```
 
 ---
 
-## 4. SKEMA DATABASE POSTGRESQL / SUPABASE (SIAP JALAN)
+## 4. POSTGRESQL / SUPABASE DATABASE SCHEMA (READY TO RUN)
 
-Jalankan query SQL ini di **SQL Editor Supabase** untuk membuat seluruh tabel sekaligus data awal 10 ruang kelas:
+Run this SQL in the **Supabase SQL Editor** to create the tables and seed the initial 10 classrooms:
 
 ```sql
--- 1. Tabel Pengguna (4 Role)
+-- 1. Users (four roles)
 CREATE TABLE users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
@@ -103,36 +103,36 @@ CREATE TABLE users (
   fcm_token TEXT
 );
 
--- 2. Tabel 10 Ruang Kelas (Sesuai cakupan MVP di Abstrak)
+-- 2. Ten classrooms (MVP scope described in the abstract)
 CREATE TABLE rooms (
   id SERIAL PRIMARY KEY,
-  room_code TEXT UNIQUE NOT NULL, -- Contoh: R-201 s/d R-210
+  room_code TEXT UNIQUE NOT NULL, -- Example: R-201 through R-210
   building TEXT NOT NULL,
   capacity INT DEFAULT 40,
-  is_locked BOOLEAN DEFAULT FALSE -- Kunci darurat oleh Staf Prodi
+  is_locked BOOLEAN DEFAULT FALSE -- Emergency lock controlled by department staff
 );
 
--- 3. Tabel Kelas & Mata Kuliah (Pemisah Notifikasi per Class ID)
+-- 3. Classes and courses (notifications are scoped by class ID)
 CREATE TABLE classes (
-  id TEXT PRIMARY KEY, -- Contoh: 'IF-11-1', 'SI-11-2'
+  id TEXT PRIMARY KEY, -- Example: 'IF-11-1', 'SI-11-2'
   course_name TEXT NOT NULL,
   class_name TEXT NOT NULL,
   department TEXT NOT NULL,
   lecturer_id UUID REFERENCES users(id),
-  default_day TEXT NOT NULL, -- 'Monday', 'Tuesday', dst.
+  default_day TEXT NOT NULL, -- 'Monday', 'Tuesday', etc.
   default_start TIME NOT NULL,
   default_end TIME NOT NULL,
   default_room_id INT REFERENCES rooms(id)
 );
 
--- 4. Tabel Mahasiswa Terdaftar per Kelas (Filter Notifikasi)
+-- 4. Student enrollment by class (used to target notifications)
 CREATE TABLE class_enrollments (
   id SERIAL PRIMARY KEY,
   student_id UUID REFERENCES users(id),
   class_id TEXT REFERENCES classes(id)
 );
 
--- 5. Tabel Transaksi Jadwal Harian Real-Time & Log Administrasi
+-- 5. Daily schedule sessions and administrative change logs
 CREATE TABLE schedule_sessions (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   class_id TEXT REFERENCES classes(id),
@@ -141,25 +141,25 @@ CREATE TABLE schedule_sessions (
   actual_end TIME NOT NULL,
   actual_room_id INT REFERENCES rooms(id),
   status TEXT CHECK (status IN ('scheduled', 'ongoing', 'delayed', 'online', 'rescheduled', 'cancelled')) DEFAULT 'scheduled',
-  notes TEXT, -- Link Zoom atau alasan telat
-  updated_by TEXT, -- Nama Dosen / Komting yang mengubah
+  notes TEXT, -- Meeting link or reason for delay
+  updated_by TEXT, -- Name of the lecturer/komting who made the change
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- SEED DATA: 10 Ruang Kelas Fakultas
+-- SEED DATA: 10 faculty classrooms
 INSERT INTO rooms (room_code, building, capacity) VALUES
-('R-201', 'Gedung A', 40), ('R-202', 'Gedung A', 40),
-('R-203', 'Gedung A', 35), ('R-204', 'Gedung A', 35),
-('R-205', 'Gedung A', 45), ('R-301', 'Gedung B', 40),
-('R-302', 'Gedung B', 40), ('R-303', 'Gedung B', 30),
-('LAB-1', 'Gedung Lab', 35), ('LAB-2', 'Gedung Lab', 35);
+('R-201', 'Building A', 40), ('R-202', 'Building A', 40),
+('R-203', 'Building A', 35), ('R-204', 'Building A', 35),
+('R-205', 'Building A', 45), ('R-301', 'Building B', 40),
+('R-302', 'Building B', 40), ('R-303', 'Building B', 30),
+('LAB-1', 'Lab Building', 35), ('LAB-2', 'Lab Building', 35);
 ```
 
 ---
 
-## 5. STRUKTUR FOLDER NEXT.JS & LANGKAH MULAI (QUICK START)
+## 5. NEXT.JS FOLDER STRUCTURE AND QUICK START
 
-Jalankan perintah berikut di terminal untuk membuat proyek:
+Run these commands in a terminal to create the proposed project:
 
 ```bash
 npx create-next-app@latest shiftmate --typescript --tailwind --eslint --app
@@ -168,26 +168,27 @@ npm install @supabase/supabase-js lucide-react papaparse
 npm install -D @types/papaparse
 ```
 
-Susunan halaman utama (`src/app/`) agar cepat selesai dalam 3–4 hari:
+Suggested key pages under `src/app/` for a 3–4 day implementation:
 
 ```text
 src/
 ├── lib/
-│   └── supabase.ts              # Koneksi client Supabase + Realtime
+│   └── supabase.ts                  # Supabase client connection + Realtime
 ├── app/
-│   ├── page.tsx                 # Halaman Login / Quick Role Switcher (Demo 4 Role)
+│   ├── page.tsx                     # Login / Quick Role Switcher (four demo roles)
 │   ├── dashboard/
-│   │   ├── student/page.tsx     # POV Mahasiswa: Jadwal Hari Ini + Live 10 Ruang + Alert Banner
-│   │   ├── komting/page.tsx     # POV Komting: Fitur Mahasiswa + Tombol Update & Input Jadwal
-│   │   ├── lecturer/page.tsx    # POV Dosen: Update Status + Auto Filter Ruang Kosong
-│   │   └── admin/page.tsx       # POV Staf Prodi: Upload CSV + Log Perubahan Harian + Kunci Ruang
+│   │   ├── student/page.tsx         # Student: today's schedule + 10 live rooms + alert banner
+│   │   ├── komting/page.tsx         # Komting: student features + status updates + schedule entry
+│   │   ├── lecturer/page.tsx        # Lecturer: status updates + automatic free-room filtering
+│   │   └── admin/page.tsx           # Staff: CSV upload + daily change log + room locks
 │   └── api/
-│       └── available-rooms/route.ts  # Logika SQL cek ruang bebas bentrok di jam tertentu
+│       └── available-rooms/route.ts # SQL-based conflict-free room lookup for a selected time
 ```
 
-### Tips Khusus untuk Demo Video (Maksimal 2 Menit - 30 Nov 2026)
+### Tips for a demo video (maximum 2 minutes — November 30, 2026)
 
-- Buat **tombol pindah peran cepat (_Quick Role Switcher_)** di pojok atas atau halaman awal agar saat merekam layar video 2 menit, kamu bisa menunjukkan:
-  1. **Staf Prodi** melihat 10 ruang kelas & log.
-  2. **Dosen** menggeser jam kuliah pagi ke sore → sistem otomatis hanya menampilkan ruang kosong bebas bentrok.
-  3. **Mahasiswa** langsung mendapat notifikasi prioritas + bunyi alarm dan status ruang di papan _Live Room_ berubah seketika.
+Add a **Quick Role Switcher** in the header or on the home page so the 2-minute screen recording can show:
+
+1. **Department staff** viewing the 10 classrooms and change log.
+2. **Lecturer** moving a morning class to the afternoon and the system showing only conflict-free rooms.
+3. **Student** immediately receiving a priority notification and alarm while the Live Rooms board updates.
