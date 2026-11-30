@@ -46,7 +46,7 @@ export function uid(prefix: string): string {
 export function inferRole(id: string): Role {
   const s = id.trim().toLowerCase();
   if (/(staff|admin|nip|dewi)/.test(s)) return "staff";
-  if (/(komting|ketua|alya)/.test(s)) return "komting";
+  if (/(komting|ketua|alya|class representative|student coordinator)/.test(s)) return "komting";
   if (/(lecturer|dosen|nidn|budi)/.test(s)) return "lecturer";
   return "student";
 }
@@ -124,7 +124,7 @@ export function courseBadge(
 
 export function actorLabel(role: LogEntry["actorRole"]): string {
   if (role === "lecturer") return "Lecturer";
-  if (role === "komting") return "Komting";
+  if (role === "komting") return "Class Representative";
   return "Staff";
 }
 

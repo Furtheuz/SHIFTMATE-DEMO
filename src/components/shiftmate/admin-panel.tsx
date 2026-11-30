@@ -22,13 +22,15 @@ export function AdminPanel() {
   }
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
-      <Logo />
-      <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-ink">Department Admin</h1>
+    <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-7 lg:px-10 lg:py-8">
+      <div className="lg:hidden">
+        <Logo />
+      </div>
+      <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:mt-0">Department Admin</h1>
       <p className="mt-1 text-lg font-semibold text-ink-soft">Academic Operations & Logs</p>
 
-      <section className="mt-5 rounded-3xl bg-ice p-4 shadow-sm">
-        <div className="grid grid-cols-2 gap-3">
+      <section className="mt-5 rounded-3xl bg-ice p-4 shadow-sm sm:p-6 xl:grid xl:grid-cols-2 xl:items-start xl:gap-6">
+        <div className="grid grid-cols-2 gap-3 xl:col-start-1 xl:row-start-1">
           <button
             type="button"
             onClick={() => setPanel((value) => (value === "import" ? null : "import"))}
@@ -66,7 +68,7 @@ export function AdminPanel() {
         </div>
 
         {panel === "import" ? (
-          <div className="mt-3 rounded-2xl bg-canvas p-3">
+          <div className="mt-3 rounded-2xl bg-canvas p-3 xl:col-start-1">
             <p className="text-sm text-ink-soft">
               Columns: course, class, department, lecturer, start, end, room. Use Online to skip a room.
             </p>
@@ -105,8 +107,8 @@ export function AdminPanel() {
         ) : null}
 
         {panel === "lock" ? (
-          <div className="mt-3 space-y-2 rounded-2xl bg-canvas p-3">
-            <p className="text-sm text-ink-soft">Lock a room for a faculty meeting. Locked rooms drop out of the conflict-free list.</p>
+          <div className="mt-3 space-y-2 rounded-2xl bg-canvas p-3 xl:col-start-1">
+            <p className="text-sm text-ink-soft xl:col-span-2">Lock a room for a faculty meeting. Locked rooms drop out of the conflict-free list.</p>
             {state.rooms.map((room) => {
               const card = cards.find((item) => item.id === room.id);
               return (
@@ -136,8 +138,8 @@ export function AdminPanel() {
           </div>
         ) : null}
 
-        <h2 className="mt-5 text-xl font-extrabold text-ink">Daily Adjustment Logs (Real-Time)</h2>
-        <div className="mt-3 space-y-3">
+        <h2 className="mt-5 text-xl font-extrabold text-ink xl:col-start-2 xl:row-start-1 xl:mt-0">Daily Adjustment Logs</h2>
+        <div className="mt-3 space-y-3 xl:col-start-2 xl:row-start-2">
           {state.logs.length === 0 ? <p className="text-sm text-ink-soft">No adjustments yet.</p> : null}
           {state.logs.map((log) => (
             <article key={log.id} className="rounded-2xl border-l-4 border-ocean bg-canvas px-4 py-3 shadow-sm">

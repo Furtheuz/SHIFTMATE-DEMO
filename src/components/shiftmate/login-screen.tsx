@@ -7,9 +7,9 @@ import { inferRole } from "@/lib/shiftmate/logic";
 import { useShift } from "@/lib/shiftmate/store";
 import type { Role } from "@/lib/shiftmate/types";
 
-const DEMOS: { id: Role; label: string }[] = [
+const DEMOS: { id: Role; label: string; detail?: string }[] = [
   { id: "student", label: "Student" },
-  { id: "komting", label: "Komting" },
+  { id: "komting", label: "Class Representative", detail: "Student Coordinator" },
   { id: "lecturer", label: "Lecturer" },
   { id: "staff", label: "Staff" },
 ];
@@ -27,7 +27,7 @@ const ENTER_SCRIPT = `(function(){
   function infer(id){
     var s = String(id || "").toLowerCase();
     if (/staff|admin|nip|dewi/.test(s)) return "staff";
-    if (/komting|ketua|alya/.test(s)) return "komting";
+    if (/komting|ketua|alya|class representative|student coordinator/.test(s)) return "komting";
     if (/lecturer|dosen|nidn|budi/.test(s)) return "lecturer";
     return "student";
   }
@@ -95,9 +95,9 @@ export function LoginScreen() {
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-canvas px-6">
+    <main className="mx-auto flex min-h-dvh w-full max-w-7xl flex-col bg-canvas px-6 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16">
       <script dangerouslySetInnerHTML={{ __html: ENTER_SCRIPT }} />
-      <div className="flex flex-1 flex-col items-center justify-center py-8">
+      <div className="flex flex-1 flex-col items-center justify-center py-8 lg:mx-auto lg:w-full lg:max-w-xl">
         <Logo large />
         <form
           data-enter-form=""
@@ -170,22 +170,45 @@ export function LoginScreen() {
             Quick Demo Access
             <span className="h-px flex-1 bg-line" />
           </div>
-          <div className="mt-4 grid grid-cols-4 gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-3">
             {DEMOS.map((demo) => (
               <button
                 key={demo.id}
                 type="button"
                 data-enter-role={demo.id}
                 onClick={() => enter(demo.id)}
-                className="h-11 rounded-full bg-ice text-xs font-bold text-ink"
+                className="flex min-h-14 flex-col items-center justify-center rounded-2xl bg-ice px-2 py-2 text-sm font-bold text-ink"
               >
                 {demo.label}
+                {demo.detail ? <span className="text-xs font-medium text-ink-soft">{demo.detail}</span> : null}
               </button>
             ))}
           </div>
         </div>
       </div>
-      <p className="pb-6 text-center text-sm text-muted">© 2026 Shift Mate</p>
+      <aside className="hidden rounded-3xl bg-ice p-10 lg:col-start-2 lg:row-start-1 lg:block">
+        <p className="text-sm font-extrabold uppercase tracking-widest text-ocean">Campus coordination</p>
+        <h2 className="mt-4 text-4xl leading-tight font-extrabold tracking-tight text-ink">
+          Class changes, coordinated.
+        </h2>
+        <p className="mt-4 max-w-lg text-lg leading-relaxed text-ink-soft">
+          Keep students, lecturers, class representatives, and department staff aligned when schedules or rooms change.
+        </p>
+        <div className="mt-8 grid grid-cols-2 gap-4">
+          <div className="rounded-2xl bg-canvas p-5">
+            <p className="text-3xl font-extrabold text-ocean">10</p>
+            <p className="mt-1 text-sm font-semibold text-ink-soft">Classrooms on the live board</p>
+          </div>
+          <div className="rounded-2xl bg-canvas p-5">
+            <p className="text-3xl font-extrabold text-ocean">4</p>
+            <p className="mt-1 text-sm font-semibold text-ink-soft">Demo roles to explore</p>
+          </div>
+        </div>
+        <p className="mt-6 border-l-4 border-ocean pl-4 text-base font-semibold leading-relaxed text-ink">
+          Choose a role to preview schedule updates, room availability, and priority alerts.
+        </p>
+      </aside>
+      <p className="pb-6 text-center text-sm text-muted lg:col-span-2">© 2026 Shift Mate</p>
     </main>
   );
 }

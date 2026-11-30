@@ -35,8 +35,8 @@ export function StudentHome() {
   const alert = state.alerts[0];
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
-      <div className="flex items-center justify-between">
+    <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 sm:px-8 sm:py-6 lg:px-10 lg:py-8">
+      <div className="flex items-center justify-between lg:hidden">
         <Logo />
         <div className="relative" ref={panelRef}>
           <button
@@ -69,7 +69,7 @@ export function StudentHome() {
         </div>
       </div>
 
-      <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink">
+      <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl lg:mt-0 lg:text-4xl">
         Hi, {PEOPLE.studentName} (Class {PEOPLE.studentClass})
       </h1>
 
@@ -82,8 +82,8 @@ export function StudentHome() {
         </div>
       ) : null}
 
-      <h2 className="mt-6 text-2xl font-extrabold text-ink">Today's Schedule</h2>
-      <div className="mt-3 space-y-3 pb-6">
+      <h2 className="mt-6 text-2xl font-extrabold text-ink sm:text-3xl">Today's Schedule</h2>
+      <div className="mt-3 space-y-3 pb-6 sm:grid sm:grid-cols-2 sm:gap-4 sm:space-y-0 xl:grid-cols-3">
         {courses.map((course) => {
           const locked = Boolean(course.roomId && state.rooms.find((room) => room.id === course.roomId)?.locked);
           const badge = courseBadge(course, now, locked);

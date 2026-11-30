@@ -34,8 +34,8 @@ export function LiveRooms() {
   ];
 
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
-      <h1 className="text-3xl font-extrabold tracking-tight text-ink">Live Classroom Status</h1>
+    <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-7 lg:px-10 lg:py-8">
+      <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Live Classroom Status</h1>
       <p className="mt-1 text-base font-medium text-ink-soft">
         {FACULTY} • {cards.length} Rooms
       </p>
@@ -55,7 +55,7 @@ export function LiveRooms() {
           </button>
         ))}
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-3 pb-6">
+      <div className="mt-4 grid grid-cols-2 gap-3 pb-6 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 2xl:grid-cols-5">
         {visible.map((card) => (
           <article key={card.id} className="flex min-h-36 flex-col rounded-3xl bg-ice p-4">
             <h2 className="text-2xl font-extrabold text-ink">{card.id}</h2>

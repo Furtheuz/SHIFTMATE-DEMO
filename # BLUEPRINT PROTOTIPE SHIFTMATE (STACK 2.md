@@ -35,7 +35,7 @@
    - `RESCHEDULED` — class time or room has changed
 3. **Conflict-free replacement-room finder:** When `RESCHEDULED` is selected, automatically filter and show **only rooms that are free** during the selected replacement time.
 
-### C. Class Representative / Komting (Backup Coordinator)
+### C. Class Representative (Student Coordinator / Backup Coordinator)
 
 1. Has all regular student features, plus:
 2. **Delegated status updates (with lecturer approval):** Update a class status or book a replacement room when the lecturer cannot access the app.
@@ -53,7 +53,7 @@
 
 ```text
 [START OF SEMESTER]
-Department staff upload the schedule CSV (or the komting enters classes manually)
+Department staff upload the schedule CSV (or the class representative enters classes manually)
         │
         ▼
 PostgreSQL stores the standard schedule and 10 classrooms
@@ -64,7 +64,7 @@ Default status: "SCHEDULED" (the room assigned in the schedule is automatically 
         │
         ├──► (Lecturer is on time) ──► Click "On Time" ──► Status: "ONGOING"
         │
-        └──► (Lecturer / komting makes a last-minute change)
+        └──► (Lecturer / class representative makes a last-minute change)
                     │
                     ├──► Select "Cancel / Move Online"
                     │       ├──► Release the original room so it becomes "AVAILABLE"
@@ -78,7 +78,7 @@ Default status: "SCHEDULED" (the room assigned in the schedule is automatically 
                   Filter: show ONLY rooms not in use by another class
                             │
                             ▼
-                  Lecturer/komting selects one available room (for example, R-204)
+                  Lecturer/class representative selects one available room (for example, R-204)
                             │
                             ├──► Release the original room (08:00) so it becomes "AVAILABLE"
                             ├──► Mark the new room R-204 (15:00) as "OCCUPIED"
@@ -98,7 +98,7 @@ CREATE TABLE users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name TEXT NOT NULL,
   email TEXT UNIQUE NOT NULL,
-  role TEXT CHECK (role IN ('admin', 'lecturer', 'komting', 'student')) NOT NULL,
+  role TEXT CHECK (role IN ('admin', 'lecturer', 'komting', 'student')) NOT NULL, -- 'komting' is the legacy internal role key for Class Representative
   department TEXT NOT NULL,
   fcm_token TEXT
 );
@@ -142,7 +142,7 @@ CREATE TABLE schedule_sessions (
   actual_room_id INT REFERENCES rooms(id),
   status TEXT CHECK (status IN ('scheduled', 'ongoing', 'delayed', 'online', 'rescheduled', 'cancelled')) DEFAULT 'scheduled',
   notes TEXT, -- Meeting link or reason for delay
-  updated_by TEXT, -- Name of the lecturer/komting who made the change
+  updated_by TEXT, -- Name of the lecturer/class representative who made the change
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -178,7 +178,7 @@ src/
 │   ├── page.tsx                     # Login / Quick Role Switcher (four demo roles)
 │   ├── dashboard/
 │   │   ├── student/page.tsx         # Student: today's schedule + 10 live rooms + alert banner
-│   │   ├── komting/page.tsx         # Komting: student features + status updates + schedule entry
+│   │   ├── class-representative/page.tsx # Class Representative: student features + status updates + schedule entry
 │   │   ├── lecturer/page.tsx        # Lecturer: status updates + automatic free-room filtering
 │   │   └── admin/page.tsx           # Staff: CSV upload + daily change log + room locks
 │   └── api/

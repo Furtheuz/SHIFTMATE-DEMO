@@ -72,7 +72,7 @@ export function ClassManager({ actor }: { actor: "lecturer" | "komting" }) {
   const subtitle =
     actor === "lecturer"
       ? `Lecturer View • ${PEOPLE.lecturerName}`
-      : `Komting View • ${PEOPLE.komtingName} • Class IF-11.1`;
+      : `Class Representative (Student Coordinator) • ${PEOPLE.komtingName} • Class IF-11.1`;
 
   function submit() {
     const result = updateCourse({
@@ -91,7 +91,7 @@ export function ClassManager({ actor }: { actor: "lecturer" | "komting" }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-7 lg:px-10 lg:py-8">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h1 className="text-3xl font-extrabold tracking-tight text-ink">Manage Class Status</h1>
@@ -127,7 +127,7 @@ export function ClassManager({ actor }: { actor: "lecturer" | "komting" }) {
           </div>
         ) : null}
 
-        <section className="mt-4 rounded-3xl bg-ice p-4">
+        <section className="mt-4 rounded-3xl bg-ice p-4 sm:p-6">
           <h2 className="text-xl font-extrabold text-ink">
             {course.name} (Class {course.classCode})
           </h2>

@@ -61,12 +61,14 @@ The repository also contains pre-wired authentication and database infrastructur
 - Must provide a meeting URL to switch a class online.
 - Can choose a replacement time and a room that is both unlocked and conflict-free.
 
-### Class Representative (Komting)
+### Class Representative (Student Coordinator)
 
 - Manages the seeded `IF-11.1` courses.
 - Can update class statuses using the same validation rules as a lecturer.
 - Can add a single class through the manual import form.
 - Can view Live Rooms.
+
+The UI uses **Class Representative (Student Coordinator)**. The existing internal role key and dashboard URL remain `komting` for compatibility with the current demo data and routes.
 
 ### Department Staff/Admin
 
@@ -82,7 +84,7 @@ The current login screen is a prototype role selector, not an identity or author
 
 ```text
 Home/login
-  → Choose Student, Komting, Lecturer, or Staff
+  → Choose Student, Class Representative, Lecturer, or Staff
   → Open that role's dashboard route
   → Continue switching roles from the dashboard role bar
 ```
@@ -92,14 +94,14 @@ Dashboard routes:
 | Role     | Route                 |
 | -------- | --------------------- |
 | Student  | `/dashboard/student`  |
-| Komting  | `/dashboard/komting`  |
+| Class Representative | `/dashboard/komting` |
 | Lecturer | `/dashboard/lecturer` |
 | Staff    | `/dashboard/admin`    |
 
 ### 2. Updating a class
 
 ```text
-Lecturer or Komting selects a managed course
+Lecturer or Class Representative selects a managed course
   → Select a status
   → If Online: enter a meeting URL
   → If Rescheduled: choose a time and replacement room
@@ -123,7 +125,7 @@ Staff selects Import Semester CSV (or Load preset)
   → Add an import log and, for IF-11.1, an in-app alert
 ```
 
-Komting's manual import form adds one course at a time and checks room availability for the selected slot. A room value of `online` creates an online class without a physical room.
+The Class Representative's manual import form adds one course at a time and checks room availability for the selected slot. A room value of `online` creates an online class without a physical room.
 
 ### 4. Locking a room
 
@@ -175,7 +177,7 @@ src/
   routes/
     index.tsx                    Login/demo entry
     dashboard.student.tsx        Student dashboard
-    dashboard.komting.tsx        Komting dashboard
+    dashboard.komting.tsx        Class Representative dashboard (internal route/role key)
     dashboard.lecturer.tsx       Lecturer dashboard
     dashboard.admin.tsx          Staff/admin dashboard
     __root.tsx                   App document and providers
@@ -183,7 +185,7 @@ src/
     login-screen.tsx             Demo login and role selection
     chrome.tsx                   Shared role bar, app frame, and bottom navigation
     student-home.tsx             Student schedule and alerts
-    class-manager.tsx            Lecturer/komting schedule controls and manual import
+    class-manager.tsx            Lecturer/class representative schedule controls and manual import
     live-rooms.tsx               Room board and availability filters
     admin-panel.tsx              CSV import, room locks, and logs
   lib/shiftmate/
