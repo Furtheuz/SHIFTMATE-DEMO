@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { goToRole } from "@/components/shiftmate/chrome";
 import { Logo } from "@/components/shiftmate/logo";
 import { inferRole } from "@/lib/shiftmate/logic";
+import { beginDemoSession } from "@/lib/shiftmate/session";
 import { useShift } from "@/lib/shiftmate/store";
 import type { Role } from "@/lib/shiftmate/types";
 
@@ -90,6 +91,7 @@ export function LoginScreen() {
   }, [pending, state?.role, navigate]);
 
   function enter(role: Role) {
+    beginDemoSession();
     setRole(role);
     setPending(role);
   }

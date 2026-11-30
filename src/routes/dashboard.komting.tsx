@@ -3,8 +3,10 @@ import { useState } from "react";
 import { ClassManager } from "@/components/shiftmate/class-manager";
 import { AppFrame, BottomNav, useRoleGuard } from "@/components/shiftmate/chrome";
 import { LiveRooms } from "@/components/shiftmate/live-rooms";
+import { requireDemoSession } from "@/lib/shiftmate/session";
 
 export const Route = createFileRoute("/dashboard/komting")({
+  beforeLoad: () => requireDemoSession(),
   component: KomtingPage,
 });
 

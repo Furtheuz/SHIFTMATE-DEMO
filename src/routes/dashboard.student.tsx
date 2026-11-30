@@ -3,8 +3,10 @@ import { useState } from "react";
 import { AppFrame, BottomNav, useRoleGuard } from "@/components/shiftmate/chrome";
 import { LiveRooms } from "@/components/shiftmate/live-rooms";
 import { StudentHome } from "@/components/shiftmate/student-home";
+import { requireDemoSession } from "@/lib/shiftmate/session";
 
 export const Route = createFileRoute("/dashboard/student")({
+  beforeLoad: () => requireDemoSession(),
   component: StudentPage,
 });
 
